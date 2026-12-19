@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cpx0gfrs8txv7"]
+
+[ext_resource type="Script" uid="uid://6iuekmotglyx" path="res://world/PlayerCamera.cs" id="1_6xmxd"]
+[ext_resource type="Texture2D" uid="uid://dyxcanw73hdec" path="res://art/Grass.png" id="1_tcf2h"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6s7da"]
+texture = ExtResource("1_tcf2h")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3w3bh"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_6s7da")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcf2h"]
+size = Vector2(105, 108.5)
+
+[node name="World" type="Node2D" unique_id=1361862304]
+
+[node name="Terrain" type="Node2D" parent="." unique_id=2064910914]
+
+[node name="Grass" type="TileMapLayer" parent="Terrain" unique_id=655615221]
+tile_set = SubResource("TileSet_3w3bh")
+
+[node name="Hero" type="CharacterBody2D" parent="." unique_id=1511614461]
+
+[node name="Sprite2D" type="Sprite2D" parent="Hero" unique_id=744086354]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hero" unique_id=1574167857]
+position = Vector2(207, 128)
+shape = SubResource("RectangleShape2D_tcf2h")
+
+[node name="Camera2D" type="Camera2D" parent="Hero" unique_id=230421823]
+script = ExtResource("1_6xmxd")

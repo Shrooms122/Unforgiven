@@ -1,7 +1,10 @@
 <Project Sdk="Godot.NET.Sdk/4.8.0">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- The .NET SDK cannot read SHA-256 git repositories like this one. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <!-- Skips the online package check on every build: it hangs when nuget.org can't be reached. -->
+    <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
 </Project>

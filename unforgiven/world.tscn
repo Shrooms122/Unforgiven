@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://cpx0gfrs8txv7"]
-
-[node name="World" type="Node2D" unique_id=1361862304]
-
-[node name="Terrain" type="Node2D" parent="." unique_id=2064910914]
-
-[node name="Sand" type="TileMapLayer" parent="Terrain" unique_id=1149446944]
-
-[node name="Grass" type="TileMapLayer" parent="Terrain" unique_id=655615221]

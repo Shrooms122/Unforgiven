@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cpx0gfrs8txv7"]
+
+[ext_resource type="Script" uid="uid://6iuekmotglyx" path="res://world/PlayerCamera.cs" id="1_6xmxd"]
+[ext_resource type="Script" uid="uid://dokvcyngpfm2n" path="res://world/World.cs" id="1_world"]
+[ext_resource type="Texture2D" uid="uid://re4wvdoj8t05" path="res://art/Water.png" id="2_water"]
+[ext_resource type="TileSet" uid="uid://bmkvqwsewxl8x" path="res://art/terrain.tres" id="3_terrain"]
+[ext_resource type="Script" uid="uid://y3knh4h0upfe" path="res://world/Hero.cs" id="4_fn3g3"]
+[ext_resource type="Texture2D" uid="uid://oolrmyip6pov" path="res://art/Hero.png" id="4_hero"]
+[ext_resource type="Shader" path="res://world/biome_shade.gdshader" id="9_shade"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hero"]
+radius = 11.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_grass"]
+noise_type = 3
+seed = 1
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_grass"]
+seamless = true
+noise = SubResource("FastNoiseLite_grass")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grass"]
+shader = ExtResource("9_shade")
+shader_parameter/noise = SubResource("NoiseTexture2D_grass")
+shader_parameter/dark = Color(0.16, 0.29, 0.13, 1)
+shader_parameter/light = Color(0.47, 0.56, 0.25, 1)
+shader_parameter/strength = 0.6
+shader_parameter/steps = 0.0
+shader_parameter/size = Vector2(5200, 5200)
+shader_parameter/green_only = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sand"]
+noise_type = 3
+seed = 2
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sand"]
+seamless = true
+noise = SubResource("FastNoiseLite_sand")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sand"]
+shader = ExtResource("9_shade")
+shader_parameter/noise = SubResource("NoiseTexture2D_sand")
+shader_parameter/dark = Color(0.72, 0.47, 0.24, 1)
+shader_parameter/light = Color(0.95, 0.8, 0.5, 1)
+shader_parameter/strength = 0.65
+shader_parameter/steps = 0.0
+shader_parameter/size = Vector2(7600, 3000)
+shader_parameter/green_only = false
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_snow"]
+noise_type = 3
+seed = 3
+frequency = 0.01
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_snow"]
+seamless = true
+noise = SubResource("FastNoiseLite_snow")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snow"]
+shader = ExtResource("9_shade")
+shader_parameter/noise = SubResource("NoiseTexture2D_snow")
+shader_parameter/dark = Color(0.66, 0.77, 0.88, 1)
+shader_parameter/light = Color(0.98, 0.99, 1.0, 1)
+shader_parameter/strength = 0.7
+shader_parameter/steps = 0.0
+shader_parameter/size = Vector2(6400, 6400)
+shader_parameter/green_only = false
+
+[node name="World" type="Node2D" unique_id=1361862304]
+script = ExtResource("1_world")
+
+[node name="Terrain" type="Node2D" parent="." unique_id=2064910914]
+
+[node name="Water" type="Sprite2D" parent="Terrain" unique_id=151401942]
+texture_filter = 4
+texture_repeat = 2
+texture = ExtResource("2_water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1152, 648)
+
+[node name="Overview" type="Node2D" parent="Terrain"]
+visible = false
+texture_filter = 1
+
+[node name="Dirt" type="TileMapLayer" parent="Terrain" unique_id=1831842290]
+tile_set = ExtResource("3_terrain")
+
+[node name="Grass" type="TileMapLayer" parent="Terrain" unique_id=655615221]
+material = SubResource("ShaderMaterial_grass")
+tile_set = ExtResource("3_terrain")
+
+[node name="Sand" type="TileMapLayer" parent="Terrain"]
+material = SubResource("ShaderMaterial_sand")
+tile_set = ExtResource("3_terrain")
+
+[node name="Snow" type="TileMapLayer" parent="Terrain"]
+material = SubResource("ShaderMaterial_snow")
+tile_set = ExtResource("3_terrain")
+
+[node name="Hero" type="CharacterBody2D" parent="." unique_id=1511614461]
+motion_mode = 1
+script = ExtResource("4_fn3g3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hero" unique_id=744086354]
+position = Vector2(0, -16)
+texture = ExtResource("4_hero")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hero" unique_id=1574167857]
+shape = SubResource("CircleShape2D_hero")
+
+[node name="Camera2D" type="Camera2D" parent="Hero" unique_id=230421823]
+script = ExtResource("1_6xmxd")
