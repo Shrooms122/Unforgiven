@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="YggdrasilGroup" format=3 uid="uid://cks7fg7kw76wi"]
+
+[ext_resource type="Script" uid="uid://bt8qpikafu7xg" path="res://addons/yggdrasil/scripts/resources/yggdrasil_group.gd" id="1_vitfx"]
+
+[resource]
+script = ExtResource("1_vitfx")
+name = "knight"
+trees = []

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="YggdrasilRegistry" format=3 uid="uid://bgkr4q4hkd6kx"]
+
+[ext_resource type="Script" uid="uid://f8j2ty6n8q1d" path="res://addons/yggdrasil/scripts/resources/yggdrasil_registry.gd" id="1_t36cu"]
+[ext_resource type="Resource" uid="uid://cks7fg7kw76wi" path="res://yggdrasil_data/knight/knight.tres" id="1_tvxfb"]
+
+[resource]
+script = ExtResource("1_t36cu")
+groups = [ExtResource("1_tvxfb")]
