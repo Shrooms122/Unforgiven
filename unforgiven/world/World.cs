@@ -53,11 +53,18 @@ public partial class World : Node2D
 		foreach (var layer in _layers)
 			(layer.Material as ShaderMaterial)?.SetShaderParameter("offset", new Vector2(rng.NextSingle(), rng.NextSingle()));
 
-		// One repeating image, three times as wide as the map so its end is never visible.
-		var water = GetNode<Sprite2D>("Terrain/Water");
+		// Water lies under the land. Waves is the same image on top of the dirt: its shader hides it
+		// where the land is dry. Both are three times as wide as the map, so their end is never visible.
 		float mapSize = RegionsAcross * RegionSize * TileSize;
-		water.Position = Vector2.One * -mapSize;
-		water.RegionRect = new Rect2(Vector2.Zero, Vector2.One * mapSize * 3);
+		foreach (var name in new[] { "Water", "Waves" })
+		{
+			var water = GetNode<Sprite2D>($"Terrain/{name}");
+			water.Position = Vector2.One * -mapSize;
+			water.RegionRect = new Rect2(Vector2.Zero, Vector2.One * mapSize * 3);
+			if (water.Material is not ShaderMaterial waves) continue;
+			waves.SetShaderParameter("shore_map", PaintShore());
+			waves.SetShaderParameter("map_size", mapSize);
+		}
 
 		_overview = GetNode<Node2D>("Terrain/Overview");
 		PaintOverview();
@@ -156,6 +163,49 @@ public partial class World : Node2D
 				Centered = false,
 				Scale = Vector2.One * TileSize,
 			});
+		}
+	}
+
+	// How far every tile is from the waterline, one pixel per tile: black = 2 tiles or more inside the land,
+	// white = 8 tiles or more out at sea. Two passes are enough: one carries the distance right and down,
+	// the other one left and up.
+	private ImageTexture PaintShore()
+	{
+		const float Inland = 2, Sea = 8, Diagonal = 1.414f;
+		int size = RegionsAcross * RegionSize;
+		var land = new bool[size + 2, size + 2]; // one extra tile around the map, so the edge needs no checks
+		var distance = new float[size + 2, size + 2]; // to the closest tile of the other kind
+		for (int x = 0; x < size + 2; x++)
+			for (int y = 0; y < size + 2; y++)
+				(land[x, y], distance[x, y]) = (TerrainAt(x - 1, y - 1) >= 0, Sea + 1);
+
+		for (int y = 1; y <= size; y++)
+			for (int x = 1; x <= size; x++) Look(x, y, -1);
+		for (int y = size; y >= 1; y--)
+			for (int x = size; x >= 1; x--) Look(x, y, 1);
+
+		var pixels = new byte[size * size];
+		for (int y = 0; y < size; y++)
+			for (int x = 0; x < size; x++)
+			{
+				float away = distance[x + 1, y + 1] - 0.5f; // the waterline is halfway between two tiles
+				if (land[x + 1, y + 1]) away = -away;
+				pixels[y * size + x] = (byte)(Math.Clamp((away + Inland) / (Inland + Sea), 0, 1) * 255);
+			}
+		return ImageTexture.CreateFromImage(Image.CreateFromData(size, size, false, Image.Format.R8, pixels));
+
+		void Look(int x, int y, int side)
+		{
+			Closer(x, y, x + side, y, 1);
+			Closer(x, y, x, y + side, 1);
+			Closer(x, y, x - 1, y + side, Diagonal);
+			Closer(x, y, x + 1, y + side, Diagonal);
+		}
+
+		void Closer(int x, int y, int nextX, int nextY, float step)
+		{
+			float via = land[nextX, nextY] == land[x, y] ? distance[nextX, nextY] + step : step;
+			if (via < distance[x, y]) distance[x, y] = via;
 		}
 	}
 

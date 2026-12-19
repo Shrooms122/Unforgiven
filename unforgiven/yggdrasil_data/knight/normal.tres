@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="YggdrasilTree" format=3 uid="uid://cpa83gyteg077"]
+
+[ext_resource type="Texture2D" uid="uid://cse0itb465tbt" path="res://art/skill_tree/background.png" id="1_bwom0"]
+[ext_resource type="Script" uid="uid://e7tfsgtpbob6" path="res://addons/yggdrasil/scripts/resources/yggdrasil_tree.gd" id="1_k2otc"]
+[ext_resource type="Texture2D" uid="uid://copwk2meni5lr" path="res://art/skill_tree/icons.png" id="2_3nch8"]
+[ext_resource type="Texture2D" uid="uid://we6v2go1mivn" path="res://art/skill_tree/line_taken.png" id="3_bg3b7"]
+[ext_resource type="Texture2D" uid="uid://bi4800ikovomp" path="res://art/skill_tree/line_available.png" id="4_la34f"]
+[ext_resource type="Texture2D" uid="uid://b0psac02shri1" path="res://art/skill_tree/line_locked.png" id="5_rv4d3"]
+[ext_resource type="Texture2D" uid="uid://j8p852eykd0i" path="res://art/skill_tree/frame_taken.png" id="6_qvu45"]
+[ext_resource type="Texture2D" uid="uid://bma3qd8kw04g7" path="res://art/skill_tree/frame_available.png" id="7_eg6pt"]
+[ext_resource type="Texture2D" uid="uid://dv3sk0bn0uv04" path="res://art/skill_tree/frame_locked.png" id="8_51iup"]
+[ext_resource type="Script" uid="uid://bmmquesqyed6p" path="res://addons/yggdrasil/scripts/shared/yggdrasil_line_data.gd" id="9_330d6"]
+[ext_resource type="Script" uid="uid://dsrk0byl742tb" path="res://addons/yggdrasil/scripts/resources/yggdrasil_node.gd" id="10_x17x2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq6hq"]
+atlas = ExtResource("2_3nch8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_pvsce"]
+script = ExtResource("9_330d6")
+line_type = 2
+segments = 12
+
+[sub_resource type="Resource" id="Resource_iqyxi"]
+script = ExtResource("9_330d6")
+line_type = 2
+segments = 12
+reversed = true
+
+[sub_resource type="Resource" id="Resource_bua4h"]
+script = ExtResource("10_x17x2")
+is_root = true
+id = 1
+name = "Node_1"
+description = "+5 Strength"
+type = 1
+icon = SubResource("AtlasTexture_pq6hq")
+border_normal = ExtResource("8_51iup")
+border_intermediate = ExtResource("7_eg6pt")
+border_active = ExtResource("6_qvu45")
+position = Vector2(-416, -96)
+line_data = {
+2: SubResource("Resource_pvsce"),
+4: SubResource("Resource_iqyxi")
+}
+out_nodes = [2, 4]
+in_nodes = []
+attributes = {}
+max_allocations = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjgch"]
+atlas = ExtResource("2_3nch8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_fyljg"]
+script = ExtResource("10_x17x2")
+id = 2
+name = "Node_2"
+description = "+5 Strength"
+type = 1
+icon = SubResource("AtlasTexture_rjgch")
+border_normal = ExtResource("8_51iup")
+border_intermediate = ExtResource("7_eg6pt")
+border_active = ExtResource("6_qvu45")
+position = Vector2(-223, -50)
+line_data = {}
+out_nodes = []
+in_nodes = [1]
+attributes = {}
+max_allocations = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crkc1"]
+atlas = ExtResource("2_3nch8")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="Resource" id="Resource_5cnkj"]
+script = ExtResource("10_x17x2")
+id = 4
+name = "Node_4"
+type = 1
+icon = SubResource("AtlasTexture_crkc1")
+border_normal = ExtResource("8_51iup")
+border_intermediate = ExtResource("7_eg6pt")
+border_active = ExtResource("6_qvu45")
+position = Vector2(-224, -160)
+line_data = {}
+out_nodes = []
+in_nodes = [1]
+attributes = {}
+max_allocations = 1
+
+[resource]
+script = ExtResource("1_k2otc")
+id = "normal"
+name = "Normal"
+size = Vector2(960, 960)
+bg_color = Color(0, 0, 0, 1)
+bg_texture = ExtResource("1_bwom0")
+line_texture_normal = ExtResource("5_rv4d3")
+line_texture_intermediate = ExtResource("4_la34f")
+line_texture_active = ExtResource("3_bg3b7")
+id_counter = 4
+icon_sizes = {
+0: Vector2(16, 16),
+1: Vector2(32, 32),
+2: Vector2(48, 48)
+}
+icons = {
+0: null,
+1: ExtResource("2_3nch8"),
+2: null
+}
+node_size = {
+0: Vector2(27, 27),
+1: Vector2(48, 48),
+2: Vector2(64, 64)
+}
+nodes = [SubResource("Resource_bua4h"), SubResource("Resource_fyljg"), SubResource("Resource_5cnkj")]
+decorations = []
+prefabs = {}
+attributes = {}
