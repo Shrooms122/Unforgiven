@@ -31,6 +31,7 @@ reversed = true
 script = ExtResource("10_x17x2")
 is_root = true
 id = 1
+external_id = "Node_1"
 name = "Node_1"
 description = "+5 Strength"
 type = 1
@@ -55,6 +56,7 @@ region = Rect2(0, 0, 32, 32)
 [sub_resource type="Resource" id="Resource_fyljg"]
 script = ExtResource("10_x17x2")
 id = 2
+external_id = "Node_2"
 name = "Node_2"
 description = "+5 Strength"
 type = 1
@@ -76,6 +78,7 @@ region = Rect2(64, 32, 32, 32)
 [sub_resource type="Resource" id="Resource_5cnkj"]
 script = ExtResource("10_x17x2")
 id = 4
+external_id = "Node_4"
 name = "Node_4"
 type = 1
 icon = SubResource("AtlasTexture_crkc1")

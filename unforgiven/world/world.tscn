@@ -6,11 +6,8 @@
 [ext_resource type="TileSet" uid="uid://bmkvqwsewxl8x" path="res://art/terrain.tres" id="3_terrain"]
 [ext_resource type="Script" uid="uid://y3knh4h0upfe" path="res://world/Hero.cs" id="4_fn3g3"]
 [ext_resource type="Texture2D" uid="uid://oolrmyip6pov" path="res://art/Hero.png" id="4_hero"]
-[ext_resource type="Shader" path="res://world/biome_shade.gdshader" id="9_shade"]
-[ext_resource type="Shader" path="res://world/water.gdshader" id="12_water"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_hero"]
-radius = 11.0
+[ext_resource type="Shader" uid="uid://dhch4qta0wjr0" path="res://world/biome_shade.gdshader" id="9_shade"]
+[ext_resource type="Shader" uid="uid://d04ukpikftq8j" path="res://world/water.gdshader" id="12_water"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_water"]
 noise_type = 3
@@ -19,8 +16,8 @@ frequency = 0.02
 fractal_octaves = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_water"]
-seamless = true
 noise = SubResource("FastNoiseLite_water")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
 shader = ExtResource("12_water")
@@ -34,6 +31,7 @@ shader_parameter/wobble = 1.1
 shader_parameter/sway = 2.0
 shader_parameter/reach = 0.9
 shader_parameter/wet = 0.4
+shader_parameter/map_size = 32768.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_grass"]
 noise_type = 3
@@ -42,8 +40,8 @@ frequency = 0.012
 fractal_octaves = 4
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_grass"]
-seamless = true
 noise = SubResource("FastNoiseLite_grass")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_grass"]
 shader = ExtResource("9_shade")
@@ -54,6 +52,7 @@ shader_parameter/strength = 0.6
 shader_parameter/steps = 0.0
 shader_parameter/size = Vector2(5200, 5200)
 shader_parameter/green_only = true
+shader_parameter/offset = Vector2(0, 0)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_sand"]
 noise_type = 3
@@ -62,8 +61,8 @@ frequency = 0.012
 fractal_octaves = 4
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sand"]
-seamless = true
 noise = SubResource("FastNoiseLite_sand")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sand"]
 shader = ExtResource("9_shade")
@@ -74,26 +73,30 @@ shader_parameter/strength = 0.65
 shader_parameter/steps = 0.0
 shader_parameter/size = Vector2(7600, 3000)
 shader_parameter/green_only = false
+shader_parameter/offset = Vector2(0, 0)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_snow"]
 noise_type = 3
 seed = 3
-frequency = 0.01
 fractal_octaves = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_snow"]
-seamless = true
 noise = SubResource("FastNoiseLite_snow")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_snow"]
 shader = ExtResource("9_shade")
 shader_parameter/noise = SubResource("NoiseTexture2D_snow")
 shader_parameter/dark = Color(0.66, 0.77, 0.88, 1)
-shader_parameter/light = Color(0.98, 0.99, 1.0, 1)
+shader_parameter/light = Color(0.98, 0.99, 1, 1)
 shader_parameter/strength = 0.7
 shader_parameter/steps = 0.0
 shader_parameter/size = Vector2(6400, 6400)
 shader_parameter/green_only = false
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwom0"]
+size = Vector2(16, 24)
 
 [node name="World" type="Node2D" unique_id=1361862304]
 script = ExtResource("1_world")
@@ -108,17 +111,17 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1152, 648)
 
-[node name="Overview" type="Node2D" parent="Terrain"]
+[node name="Overview" type="Node2D" parent="Terrain" unique_id=551440622]
 visible = false
 texture_filter = 1
 
 [node name="Dirt" type="TileMapLayer" parent="Terrain" unique_id=1831842290]
 tile_set = ExtResource("3_terrain")
 
-[node name="Waves" type="Sprite2D" parent="Terrain"]
-material = SubResource("ShaderMaterial_water")
+[node name="Waves" type="Sprite2D" parent="Terrain" unique_id=1731702456]
 texture_filter = 4
 texture_repeat = 2
+material = SubResource("ShaderMaterial_water")
 texture = ExtResource("2_water")
 centered = false
 region_enabled = true
@@ -128,11 +131,11 @@ region_rect = Rect2(0, 0, 1152, 648)
 material = SubResource("ShaderMaterial_grass")
 tile_set = ExtResource("3_terrain")
 
-[node name="Sand" type="TileMapLayer" parent="Terrain"]
+[node name="Sand" type="TileMapLayer" parent="Terrain" unique_id=946156496]
 material = SubResource("ShaderMaterial_sand")
 tile_set = ExtResource("3_terrain")
 
-[node name="Snow" type="TileMapLayer" parent="Terrain"]
+[node name="Snow" type="TileMapLayer" parent="Terrain" unique_id=634215089]
 material = SubResource("ShaderMaterial_snow")
 tile_set = ExtResource("3_terrain")
 
@@ -145,7 +148,7 @@ position = Vector2(0, -16)
 texture = ExtResource("4_hero")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hero" unique_id=1574167857]
-shape = SubResource("CircleShape2D_hero")
+shape = SubResource("RectangleShape2D_bwom0")
 
 [node name="Camera2D" type="Camera2D" parent="Hero" unique_id=230421823]
 script = ExtResource("1_6xmxd")

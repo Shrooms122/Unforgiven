@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://b1fl81r437d7f" path="res://art/Dirt.png" id="1_dirt"]
 [ext_resource type="Texture2D" uid="uid://dyxcanw73hdec" path="res://art/Grass.png" id="2_grass"]
-[ext_resource type="Texture2D" path="res://art/Sand.png" id="3_sand"]
-[ext_resource type="Texture2D" path="res://art/Snow.png" id="4_snow"]
+[ext_resource type="Texture2D" uid="uid://ci8p4lm1bgf85" path="res://art/Sand.png" id="3_sand"]
+[ext_resource type="Texture2D" uid="uid://c16jttwo615ad" path="res://art/Snow.png" id="4_snow"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dirt"]
 resource_name = "Dirt"
