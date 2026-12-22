@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://7fgl0otipqcy"]
+
+[ext_resource type="Script" uid="uid://dfnw2k0flkxay" path="res://world/MainMenu.cs" id="1_5hsri"]
+[ext_resource type="Texture2D" uid="uid://corve31ddlw02" path="res://art/MainMenu/logounforgiven.png" id="1_lmief"]
+[ext_resource type="Texture2D" uid="uid://cljhtln8xsysk" path="res://art/MainMenu/mainmenufinal.png" id="2_5h47c"]
+[ext_resource type="Texture2D" uid="uid://dbepak5htwi15" path="res://art/MainMenu/startgame.png" id="2_37y8g"]
+[ext_resource type="Texture2D" uid="uid://udl06lm8aeuy" path="res://art/MainMenu/startgame-hover.png" id="3_5hsri"]
+[ext_resource type="Texture2D" uid="uid://dn55s76uj0oa8" path="res://art/MainMenu/options.png" id="4_5h47c"]
+[ext_resource type="Texture2D" uid="uid://dt1x3ds6siey4" path="res://art/MainMenu/options-hover.png" id="5_246cl"]
+[ext_resource type="Texture2D" uid="uid://cjor8s5ijnuky" path="res://art/MainMenu/guitgame.png" id="6_lycrk"]
+[ext_resource type="Texture2D" uid="uid://yurrtc1oiirt" path="res://art/MainMenu/quitgame-hover.png" id="7_pv1gp"]
+
+[node name="Control" type="Control" unique_id=1996757124]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5hsri")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1121492213]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 31.925
+anchor_bottom = 18.0
+offset_right = -39584.0
+offset_bottom = -12240.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5h47c")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=1843809143]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37734374
+anchor_top = 0.56805557
+anchor_right = 0.5023438
+anchor_bottom = 0.7125
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+accessibility_region = true
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StartGame" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=313045954]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_37y8g")
+texture_hover = ExtResource("3_5hsri")
+
+[node name="Options" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=1069354915]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("4_5h47c")
+texture_hover = ExtResource("5_246cl")
+
+[node name="Quit" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=1833593341]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("6_lycrk")
+texture_hover = ExtResource("7_pv1gp")
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect" unique_id=448895428]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -464.5
+offset_right = 464.5
+offset_bottom = 267.0
+grow_horizontal = 2
+texture = ExtResource("1_lmief")
+stretch_mode = 5
